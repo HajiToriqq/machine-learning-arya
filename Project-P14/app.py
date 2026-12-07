@@ -1,14 +1,27 @@
+import os
 import joblib
 import pandas as pd
 import streamlit as st
 
-st.set_page_config(page_title="Prediksi Churn Pelanggan", page_icon="📉", layout="wide")
+st.set_page_config(
+    page_title="Prediksi Churn Pelanggan",
+    page_icon="📉",
+    layout="wide"
+)
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "churn_pipeline.joblib")
 
 @st.cache_resource
 def load_model():
-    return joblib.load("churn_pipeline.joblib")
+    if not os.path.exists(MODEL_PATH):
+        st.error(f"File model tidak ditemukan: {MODEL_PATH}")
+        st.stop()
+
+    return joblib.load(MODEL_PATH)
 
 model = load_model()
+
 
 def add_features(d):
     d = d.copy()
