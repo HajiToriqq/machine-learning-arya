@@ -1,7 +1,5 @@
-pandas
-numpy
-scikit-learn
-matplotlib
-seaborn
-joblib
 streamlit
+pandas
+joblib
+scikit-learn
+imbalanced-learn
